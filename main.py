@@ -26,10 +26,13 @@ def run_scenario(network_class, packets): # 시뮬레이션 환경 생성 및 �
     env.process(send_packets(env, network, packets))
 
     # 현재 단계에서는 테스트용 종료 시각 사용
-    env.run(until=SIM_TIME + 10)
+    # env.run(until=SIM_TIME + 10)
+    env.run() # step7에서 수정됨
 
     received = len(network.received)
     dropped = len(network.dropped)
+
+    assert len(packets) == received + dropped, "패킷 수 불일치" # 검증 코드 추가
 
     avg_delay = (
         sum(delay for kind, delay in network.received) / received

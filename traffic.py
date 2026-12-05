@@ -51,7 +51,7 @@ def generate_ecg(duration, devices=10): # 각 장치가 0.1초마다 ECG 패킷�
     return packets
 
 
-def generate_general(duration, load_mbps=1, seed=200): # 각 장치가 평균 1Mbps의 General 트래픽을 발생시키도록 구현
+def generate_general(duration, load_mbps=1, seed=200): # 지정된 평균 부하의 General 트래픽을 발생시키도록 구현
     rng = random.Random(seed)
     packets = []
     packet_size = 1000  # 패킷 크기: 1,000 Bytes
@@ -74,23 +74,22 @@ def generate_general(duration, load_mbps=1, seed=200): # 각 장치가 평균 1M
 
     return packets
 
+if __name__ == "__main__":
 
-# 세 종류의 트래픽 생성
-alarm = generate_alarm(SIM_TIME)
-ecg = generate_ecg(SIM_TIME)
-general = generate_general(SIM_TIME)
+    # 세 종류의 트래픽 생성
+    alarm = generate_alarm(SIM_TIME)
+    ecg = generate_ecg(SIM_TIME)
+    general = generate_general(SIM_TIME)
 
-# 생성된 패킷을 하나로 합치고 생성 시각순으로 정렬
-packets = sorted(alarm + ecg + general)
+    # 생성된 패킷을 하나로 합치고 생성 시각순으로 정렬
+    packets = sorted(alarm + ecg + general)
 
-# 트래픽 종류별 패킷 개수 출력
-print("Alarm:", len(alarm))
-print("ECG:", len(ecg))
-print("General:", len(general))
+    # 트래픽 종류별 패킷 개수 출력
+    print("Alarm:", len(alarm))
+    print("ECG:", len(ecg))
+    print("General:", len(general))
 
-# print("\n처음 생성된 패킷 10개:")
+    # print("\n처음 생성된 패킷 10개:")
 
-# # 처음 10개 패킷의 정보 출력
-# for t, kind, size, device in packets[:10]:
-#     # .4f: 소수점 4자리, :7s: 문자열을 7칸 너비로 표시
-#     print(f"{t:.4f}초 | {kind:7s} | {size} Bytes | 장치 {device}")
+    # for t, kind, size, device in packets[:10]:
+    #     print(f"{t:.4f}초 | {kind:7s} | {size} Bytes | 장치 {device}")
