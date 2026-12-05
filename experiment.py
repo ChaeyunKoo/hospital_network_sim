@@ -13,12 +13,12 @@ from hybrid import Hybrid_Network
 
 # 실험 기본 설정
 SIM_TIME = 300.0 # 시뮬레이션 시간 (초)
-REPEAT = 1 # 반복 횟수
-GENERAL_LOADS = [1, 13] # General 트래픽 부하 (1Mbps, 13Mbps)
+REPEAT = 10 # 반복 횟수
+GENERAL_LOADS = [1, 3, 5, 7, 9, 11,13] # General 트래픽 부하 (1Mbps, 13Mbps)
 ECG_DEVICES = 10 # ECG 장치 수
 ALARM_DEVICES = 10 # Alarm 장치 수
 
-OUTPUT_FILE = "results/raw/experiment1_test.csv"
+OUTPUT_FILE = "results/raw/experiment1.csv"
 
 
 # 시나리오별 네트워크 생성
