@@ -317,7 +317,112 @@ def create_figures():
 
     print("\n전체 그래프 제작 완료")
 
+
+# 시나리오별 성능 개선율 계산
+def compare_performance():
+
+    comparisons = [
+        ("A", "B"),
+        ("C", "D"),
+        ("A", "C"),
+        ("B", "D"),
+        ("A", "D")
+    ]
+
+    keys = [
+        "general_load_mbps",
+        "ecg_devices",
+        "alarm_devices",
+        "traffic_type"
+    ]
+
+    for exp_num in range(1, 5):
+
+        df = pd.read_csv(
+            f"{PROCESSED_DIR}/experiment{exp_num}_summary.csv"
+        )
+
+        results = []
+
+        for base, target in comparisons:
+
+            # 비교 대상 시나리오 추출
+            base_df = df[df["scenario"] == base]
+            target_df = df[df["scenario"] == target]
+
+            # 동일 실험 조건끼리 결합
+            merged = pd.merge(
+                base_df,
+                target_df,
+                on=keys,
+                suffixes=("_base", "_target"),
+                validate="one_to_one"
+            )
+
+            for _, row in merged.iterrows():
+
+                base_delay = row["delay_mean_ms_base"]
+                target_delay = row["delay_mean_ms_target"]
+
+                base_loss = row["loss_mean_percent_base"]
+                target_loss = row["loss_mean_percent_target"]
+
+                # 평균 전송 지연 감소율 (%)
+                delay_reduction = (
+                    (base_delay - target_delay)
+                    / base_delay * 100
+                    if base_delay > 0 else None
+                )
+
+                # 패킷 손실률 감소율 (%)
+                loss_reduction = (
+                    (base_loss - target_loss)
+                    / base_loss * 100
+                    if base_loss > 0 else None
+                )
+
+                # 패킷 손실률 감소폭 (%p)
+                loss_difference = base_loss - target_loss
+
+                results.append({
+                    "comparison": f"{base}_to_{target}",
+                    "general_load_mbps": row["general_load_mbps"],
+                    "ecg_devices": row["ecg_devices"],
+                    "alarm_devices": row["alarm_devices"],
+                    "traffic_type": row["traffic_type"],
+                    "base_delay_ms": base_delay,
+                    "target_delay_ms": target_delay,
+                    "delay_reduction_percent": delay_reduction,
+                    "base_loss_percent": base_loss,
+                    "target_loss_percent": target_loss,
+                    "loss_reduction_percent": loss_reduction,
+                    "loss_difference_pp": loss_difference
+                })
+
+        result_df = pd.DataFrame(results)
+
+        # 예상 데이터 행 수 검증
+        expected_rows = len(df) // 4 * len(comparisons)
+
+        assert len(result_df) == expected_rows, \
+            f"실험 {exp_num} 비교 데이터 행 수 오류"
+
+        # 비교 결과 저장
+        result_df.to_csv(
+            f"{PROCESSED_DIR}/experiment{exp_num}_comparison.csv",
+            index=False,
+            encoding="utf-8-sig"
+        )
+
+        print(
+            f"실험 {exp_num} 성능 비교 완료 | "
+            f"{len(result_df)}행"
+        )
+
+    print("\n전체 실험 성능 비교 완료")
+
 if __name__ == "__main__":
-    merge_data()
-    calculate_statistics()
-    create_figures()
+    # merge_data()
+    # calculate_statistics()
+    # create_figures()
+    compare_performance()
