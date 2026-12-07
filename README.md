@@ -8,8 +8,8 @@ Python과 SimPy를 활용하여 패킷 단위의 이산사건 시뮬레이션을
 
 ## 2. 네트워크 비교 시나리오
 
-(시나리오, 네트워크 구성, 패킷 처리 방식)
-
+| 시나리오 | 네트워크 구성 | 패킷 처리 방식 |
+|---|---|---|
 | A | Single Network | FIFO |
 | B | Single Network | QoS |
 | C | Hybrid Wireless Network | FIFO |
@@ -23,8 +23,8 @@ Python과 SimPy를 활용하여 패킷 단위의 이산사건 시뮬레이션을
 
 ## 3. 실험 구성
 
-(실험, 실험 내용, Single, Hybrid)
-
+| 실험 | 실험 내용 | Single | Hybrid |
+|---|---|---|---|
 | 실험 1 | General Traffic 부하 증가 | 10 Mbps | 10 + 10 Mbps |
 | 실험 2 | ECG 장치 수 증가 | 10 Mbps | 10 + 10 Mbps |
 | 실험 3 | 총 전송 용량 통제 및 General Traffic 부하 증가 | 20 Mbps | 10 + 10 Mbps |
@@ -34,8 +34,8 @@ Python과 SimPy를 활용하여 패킷 단위의 이산사건 시뮬레이션을
 
 ## 4. 프로젝트 파일 구성
 
-(파일명, 기능)
-
+| 파일명 | 기능 |
+|---|---|
 | traffic.py | 트래픽 생성 모델 |
 | network.py | FIFO 및 QoS 네트워크 모델 |
 | hybrid.py | Hybrid Wireless Network 모델 |
